@@ -4,39 +4,6 @@ show_startup_tips false
 session_serialization false
 
 keybinds {
-    normal clear-defaults=true {
-        bind "Alt a" { SwitchToMode "pane"; }
-        bind "Alt e" { TogglePaneEmbedOrFloating; }
-        bind "Alt d" { Detach; }
-        bind "Alt h" { MoveFocus "Left"; }
-        bind "Alt j" { MoveFocus "Down"; }
-        bind "Alt k" { MoveFocus "Up"; }
-        bind "Alt l" { MoveFocus "Right"; }
-        bind "Alt o" {
-            Run "zsh" "-c" "bmo $HOME/dotfiles/.heyyou/bookmarks.toml" {
-                close_on_exit true
-                floating true
-            }
-        }
-        bind "Alt s" { SwitchToMode "scroll"; }
-        bind "Alt t" { SwitchToMode "tab"; }
-        bind "Alt w" { SwitchToMode "session"; }
-        bind "Alt f" { ToggleFloatingPanes; }
-        bind "Alt m" { ToggleFocusFullscreen; SwitchToMode "Normal"; }
-        bind "Alt i" {
-            WriteChars "$HOME/dotfiles/scripts/dump.sh\u{000D}";
-        }
-    }
-    pane {
-        bind "h" { Resize "Left"; }
-        bind "j" { Resize "Down"; }
-        bind "k" { Resize "Up"; }
-        bind "l" { Resize "Right"; }
-        bind "Shift h" { MovePane "Left"; }
-        bind "Shift j" { MovePane "Down"; }
-        bind "Shift k" { MovePane "Up"; }
-        bind "Shift l" { MovePane "Right"; }
-    }
     session {
         bind "b" {
             Run "fish" "-c" "tbj; or read -n1 -P '何かキーを押すと閉じます'" {
