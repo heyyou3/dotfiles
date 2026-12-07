@@ -7,3 +7,13 @@ language-servers = ["markdown-oxide"]
 # .heyyou を vault root と認識させる root マーカー(superset)。
 # 無いと Helix が workspace root を安定して決められず oxide の vault 検出が不安定になる。
 roots = [".moxide.toml", ".obsidian", ".marksman.toml"]
+
+# SQL は起動中の sente に繋ぐ language server を使う(補完・ホバー・診断・「sente で実行」)。
+# 接続先はファイル先頭の `-- sente: <接続名>` で指定する。sente が起動していないと機能は止まる。
+[language-server.sente]
+command = "sente"
+args = ["lsp"]
+
+[[language]]
+name = "sql"
+language-servers = ["sente"]
