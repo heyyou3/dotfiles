@@ -11,6 +11,11 @@ git-global = false
 git-exclude = false
 parents = false
 
-[editor.word-completion]
-enable = true
-trigger-length = 3
+[keys.insert]
+"C-[" = "normal_mode"
+
+[keys.select]
+"C-[" = "exit_select_mode"
+
+[keys.normal]
+"C-[" = ["collapse_selection", "keep_primary_selection"]
