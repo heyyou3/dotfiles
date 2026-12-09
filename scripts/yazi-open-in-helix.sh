@@ -37,11 +37,14 @@ for f in "$@"; do
 	# 制御文字(改行/CR/ESC 等)を含むパスは :open のタイプ経路だと
 	# コマンドが途中確定して残りが Helix にキー入力として注入されるため、
 	# argv 渡しの edit(新規ペイン)に落として注入経路を断つ。
-	if [[ "$abs" == *[[:cntrl:]]* ]]; then
+	# Helix のコマンドラインは %sh{} などを展開するので、展開しない単引用符で囲む。
+	# 単引用符の中には ' を書けないため、' を含むパスも edit に逃がす。
+	# この判定と単引用符囲みは対なので、片方だけ変えない。
+	if [[ "$abs" == *[[:cntrl:]]* || "$abs" == *"'"* ]]; then
 		zellij action edit "$f"
 		continue
 	fi
-	zellij action write-chars --pane-id "$pane_id" ":open ${abs}"
+	zellij action write-chars --pane-id "$pane_id" ":open '${abs}'"
 	zellij action write --pane-id "$pane_id" 13 # Enter
 done
 
